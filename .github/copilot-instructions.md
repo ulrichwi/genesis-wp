@@ -16,7 +16,7 @@ Priority: safety > correctness > understanding of the repository > minimal chang
 - Remote `genesis-wp` = `https://github.com/david-aggeler/genesis-wp`. Take his changes with `git merge genesis-wp/main` (merge commit, never rebase or squash his history).
 - `CLAUDE.md` / `AGENTS.md` (symlink) are David's openbrain-specific agent file: never edit them; rules for this fork live only in `.github/`. His `DHF-REQ`/`DHF-TEST` references point to his records; do not invent new ones.
 - Keep fork changes additive and small inside David's files: new code goes into new modules (`write_guard.py`, new test files), hooks in `genesis_wp/__init__.py` stay a few lines. Never reformat, reorder or rename his code, never run black/isort/flake8 auto-fixes; no whitespace-only edits.
-- Without `writable_registers` and `write_policy` the client must behave exactly like upstream, and David's tests must stay green unchanged.
+- Without `writable_registers` and `write_policy` the client must behave exactly like upstream, and David's tests must stay green unchanged. Exception: owner-decided register-map changes for the owner's plant (e.g. issue-31) may update the affected expected values in his tests minimally, with a comment naming the issue; never weaken a check (see `instructions/tests.instructions.md`).
 - Credit David Aggeler as author of the library (README "Lineage and license"; `LICENSE` keeps all three copyright notices).
 
 ## Hard safety rules (never relaxed by any other rule)

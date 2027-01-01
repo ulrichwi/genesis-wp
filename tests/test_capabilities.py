@@ -123,8 +123,9 @@ async def test_captured_plant_capabilities(start_emulator):
     """The owner's plant as captured (formal_review-1)."""
     emu = await start_emulator(PROFILE_615)
     states = {name: cap.state for name, cap in (await updated_client(emu)).capabilities.items()}
+    # heating_circuit_3: T81 fitted (21.04 °C), enable coil 16 off (issue-31, owner probe 2027-01-01)
     assert {n for n, s in states.items() if s == PRESENT} == {
-        "heating_circuit_2", "buffer_tank", "ksm", "internal_heater", "additional_heater",
+        "heating_circuit_2", "heating_circuit_3", "buffer_tank", "ksm", "internal_heater", "additional_heater",
     }
     # Switched off without a sensor that proves absence: unknown, not absent (design_decision-2, 2026-10-27)
     assert {n for n, s in states.items() if s == UNKNOWN} == {
@@ -138,8 +139,9 @@ async def test_captured_plant_capabilities(start_emulator):
 async def test_model_without_registers_reports_absent(start_emulator):
     emu = await start_emulator(PROFILE_615)
     client = await updated_client(emu)
-    assert "heating_circuit_3" not in client.capabilities
-    assert client.capability_state("heating_circuit_3") == ABSENT
+    # heating_circuit_4: the WPE-I still has no registers for it (heating_circuit_3 has them since issue-31)
+    assert "heating_circuit_4" not in client.capabilities
+    assert client.capability_state("heating_circuit_4") == ABSENT
     assert client.capability_state("hot_water") == ABSENT
 
 

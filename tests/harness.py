@@ -77,6 +77,18 @@ ADDED_WPE_I_REGISTERS = {
     "input_software_version_micro": ("input_registers", 59),
     "input_status_bits": ("input_registers", 2),
     "input_calculated_heating_demand": ("input_registers", 30),
+    # Heating circuit 3 (issue-31): profile values from the owner's 6.1.5 probe 2027-01-01 (probe supplement).
+    "coil_enable_mix_valve_2": ("coils", 16),
+    "coil_enable_outdoor_temp_dependent_for_cooling_with_mixing_valve_2": ("coils", 43),
+    "dinput_mix_valve_2_supply_line_sensor_alarm": ("discrete_inputs", 37),
+    "dinput_mix_valve_2_supply_temperature_deviation_alarm": ("discrete_inputs", 61),
+    "input_mix_valve_2_supply_line_temperature": ("input_registers", 99),
+    "input_desired_temperature_distribution_circuit_mix_valve_2": ("input_registers", 148),
+    "holding_min_limitation_set_point_curve_radiator_mix_valve_2": ("holding_registers", 199),
+    "holding_max_limitation_set_point_curve_radiator_mix_valve_2": ("holding_registers", 200),
+    **{f"holding_set_point_curve_y_coordinate_{i}_mix_valve_2": ("holding_registers", 200 + i) for i in range(1, 8)},
+    "holding_selected_mode_for_mixing_valve_2": ("holding_registers", 305),
+    "holding_desired_cooling_temperature_setpoint_mixing_valve_2": ("holding_registers", 306),
 }
 
 

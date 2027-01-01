@@ -1,0 +1,10 @@
+{
+ "captured": "2027-01-01T16:50:59+01:00",
+ "method": "not captured on 6.0.6: values copied from the owner's read-only 6.1.5 probe of the same plant (issue-31), so the 6.0.6 profile serves every address the library reads; not a 6.0.6 reading",
+ "values": {
+  "coils": {"16": 0, "43": 1},
+  "discrete_inputs": {"37": 0, "61": 0},
+  "input_registers": {"99": 2104, "148": 0},
+  "holding_registers": {"199": 1000, "200": 6000, "201": 10000, "202": 10800, "203": 11300, "204": 11900, "205": 12200, "206": 13000, "207": 13800, "305": 1, "306": 1800}
+ }
+}

@@ -225,6 +225,28 @@ WPE_I_071_LABELS = {
         "name_de": "Alarm Abweichung Vorlauftemperatur Heizkreis 2",
         "source": f"{STIEBEL} 2.21, 10061",
     },
+    # Heating circuit 3 (issue-31). Holdings 201-207 carry no label: the Stiebel rows 40202-40208 all read
+    # "Sollwert HK3 bei 17°AT", a document error, so there is no per-row text to cite.
+    ("input", 99): {
+        "name": "Heating circuit 3 supply temperature (T81)",
+        "name_de": "Vorlaufisttemperatur HK3",
+        "source": f"{STIEBEL} 2.4, 30100",
+    },
+    ("input", 148): {
+        "name": "Heating circuit 3 set temperature",
+        "name_de": "Heizkreis 3 Solltemperatur",
+        "source": f"{STIEBEL} 2.4, 30149",
+    },
+    ("dinput", 37): {
+        "name": "Alarm: heating circuit 3 supply sensor",
+        "name_de": "Alarm Zulaufleitungsfühler Heizkreis 3 (EM)",
+        "source": f"{STIEBEL} 2.21, 10038",
+    },
+    ("dinput", 61): {
+        "name": "Alarm: heating circuit 3 supply temperature deviation",
+        "name_de": "Alarm Abweichung Vorlauftemperatur Heizkreis 3 (EM)",
+        "source": f"{STIEBEL} 2.21, 10062",
+    },
     ("dinput", 209): {
         "name": "Heating circuit 2 circulation pump control signal",
         "name_de": None,

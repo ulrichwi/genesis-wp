@@ -21,7 +21,7 @@ def test_every_enabled_register_has_one_group_and_category(kind):
         assert register_group(name) in GROUPS, name
         assert register_category(name) in CATEGORIES, name
     if kind == MODEL_STIEBEL_WPE_I_071:
-        assert len(enabled) == 268
+        assert len(enabled) == 285  # 268 + 17 heating circuit 3 registers (issue-31, owner decision 2027-01-01)
 
 
 def test_group_table_names_only_known_registers_and_groups():

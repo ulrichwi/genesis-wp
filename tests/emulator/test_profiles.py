@@ -72,6 +72,32 @@ def test_profile_without_a_known_model_is_rejected(model):
 
 
 # change_request-15 added the model key in place: everything else is the capture, unchanged.
+# issue-31 (owner decision 2027-01-01) adds heating circuit 3 through a probe supplement; exactly
+# that supplement (its note, addresses and values) is taken out before comparing with the capture.
+ISSUE_31_SUPPLEMENTS = PROFILE_DIR.parents[2] / "scripts" / "probe_supplements"
+
+
+def _without_issue_31_supplement(profile: dict, stem: str) -> dict:
+    supplement = json.loads((ISSUE_31_SUPPLEMENTS / f"{stem}-hc3.json").read_text())
+    notes = profile["source"]["notes"]
+    stamp = f"supplement {supplement['captured']}:"
+    assert sum(note.startswith(stamp) for note in notes) == 1
+    profile["source"]["notes"] = [note for note in notes if not note.startswith(stamp)]
+    for block, values in supplement["values"].items():
+        data = profile["blocks"][block]
+        for address, raw in values.items():
+            assert data["values"].pop(address) == raw, f"{block} {address}"
+        covered = {a for first, last in data["ranges"] for a in range(first, last + 1)} - {int(a) for a in values}
+        spans = []
+        for address in sorted(covered):
+            if spans and spans[-1][1] == address - 1:
+                spans[-1][1] = address
+            else:
+                spans.append([address, address])
+        data["ranges"] = spans
+    return profile
+
+
 @pytest.mark.parametrize("path", sorted(PROFILE_DIR.glob("*.json")), ids=lambda p: p.stem)
 def test_model_key_is_the_only_change_since_capture(path):
     rel = path.relative_to(PROFILE_DIR.parents[2]).as_posix()
@@ -82,7 +108,7 @@ def test_model_key_is_the_only_change_since_capture(path):
         ).stdout
     except (OSError, subprocess.CalledProcessError):
         pytest.skip("no git history")
-    now = json.loads(path.read_text())
+    now = _without_issue_31_supplement(json.loads(path.read_text()), path.stem)
     assert now.pop("model") == MODEL_STIEBEL_WPE_I_071
     assert now == json.loads(before)
 
