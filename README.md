@@ -314,7 +314,7 @@ New firmware: capture a read-only probe, then convert it with `scripts/probe_to_
 
 ## Version
 
-The version is `MAJOR.MINOR.PATCH.BUILD`, for example `0.5.0.204`. `MAJOR.MINOR.PATCH` is the repo-root `VERSION` file; `BUILD` is the number of commits since the repository's first commit (`git rev-list --count HEAD`), never reset by a tag. A build stamps the value into the package, so `importlib.metadata.version("genesis-wp")`, `genesis_wp.__version__`, `genesis-wp-emulator --version` and `genesis-wp-climate --version` report the same string without git. Releases are annotated `vX.Y.Z` tags with a GitHub release on origin. Install a release with `pip install "git+https://github.com/ulrichwi/genesis-wp@v0.5.0"`; there is no package-index upload.
+The version is `MAJOR.MINOR.PATCH.BUILD`, for example `0.5.0.204`. `MAJOR.MINOR.PATCH` is the repo-root `VERSION` file; `BUILD` is the number of commits since the repository's first commit (`git rev-list --count HEAD`), never reset by a tag. A build stamps the value into the package, so `importlib.metadata.version("genesis-wp")`, `genesis_wp.__version__`, `genesis-wp-emulator --version` and `genesis-wp-climate --version` report the same string without git. Releases are annotated `vX.Y.Z` tags with a GitHub release on origin. Install a release with `pip install "git+https://github.com/ulrichwi/genesis-wp@v0.5.1"`; there is no package-index upload.
 
 ## Development
 
