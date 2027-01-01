@@ -91,7 +91,8 @@ def test_every_wpe_i_register_declares_its_source():
             assert meta.get(KEY_SOURCE_REF, {}).get(model), f"{name}: probe entry names no capture"
         counts[source] += 1
     # Counts at 3753fa3 (issue-4): 87 registers outside the Stiebel doc, 84 of them in Thermia's.
-    assert counts == {SOURCE_MODEL_DOC: 181, SOURCE_PLATFORM_DOC: 84, SOURCE_PROBE: 3}
+    # issue-31 (owner decision 2027-01-01): +17 heating circuit 3 registers from Stiebel section 2.4/2.21.
+    assert counts == {SOURCE_MODEL_DOC: 198, SOURCE_PLATFORM_DOC: 84, SOURCE_PROBE: 3}
 
 
 # DHF-REQ: genesis-wp/requirement-5  DHF-TEST: genesis-wp/ac-13
@@ -170,7 +171,7 @@ def test_every_wpe_i_register_declares_its_source_unit_and_a_kind():
         if not meta[model]:
             assert model not in meta.get(KEY_UNIT, {}) and model not in meta.get(KEY_KIND, {}), name
     registers = _wpe_i_registers()
-    assert len(registers) == 268
+    assert len(registers) == 285  # 268 + 17 heating circuit 3 registers (issue-31, owner decision 2027-01-01)
     for name, meta in registers.items():
         assert model in meta.get(KEY_UNIT, {}), f"{name}: no unit"
         assert model in meta.get(KEY_KIND, {}), f"{name}: no kind"

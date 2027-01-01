@@ -19,9 +19,14 @@ pytestmark = pytest.mark.fixture
 # (status bits); inputs 57-59 fit into an existing read. change_request-14 plans in
 # address order with the WPE-I ranges aligned to the profiles: discrete inputs 235-254 are
 # one range, read as 235+16 and 251+4, and holdings 298 and 299-304 merge into one read.
+# issue-31 (owner decision 2027-01-01) adds heating circuit 3: coil 16, input 99 and holdings 199-207 are new
+# reads; coil 43, discrete inputs 37 and 61, input 148 and holdings 305-306 widen existing reads.
 PROBE_REQUESTS = 35
-ADDED_REQUESTS = [(4, 413, 1), (4, 30, 1), (2, 251, 4)]
-CHANGED_REQUESTS = [(4, 1, 2), (2, 235, 16), (3, 298, 7)]  # were (4,1,1); (2,235,12); (3,298,1) + (3,299,6)
+ADDED_REQUESTS = [(4, 413, 1), (4, 30, 1), (2, 251, 4), (1, 16, 1), (4, 99, 1), (3, 199, 9)]
+CHANGED_REQUESTS = [
+    (4, 1, 2), (2, 235, 16), (3, 298, 9),  # were (4,1,1); (2,235,12); (3,298,1) + (3,299,6)
+    (1, 37, 7), (2, 22, 16), (2, 47, 15), (4, 139, 10),  # were (1,37,6); (2,22,15); (2,47,14); (4,139,9)
+]
 EXPECTED_REQUESTS = PROBE_REQUESTS + len(ADDED_REQUESTS) - 1
 
 

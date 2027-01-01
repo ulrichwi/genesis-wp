@@ -72,6 +72,7 @@ async def test_selection_never_touches_the_packaged_profile(start_emulator):
 
 @pytest.mark.parametrize("name, on", [
     ("hot_water", True), ("hot_water", False), ("heating_circuit_2", True), ("heating_circuit_2", False),
+    ("heating_circuit_3", True), ("heating_circuit_3", False),
     ("buffer_tank", True), ("buffer_tank", False), ("pool", True), ("pool", False),
     ("active_cooling", True), ("active_cooling", False), ("passive_cooling", True),
     ("hot_gas_recovery", True), ("hot_gas_recovery", False), ("room_sensor", True), ("room_sensor", False),
@@ -95,7 +96,7 @@ async def test_switched_off_modules_stay_absent_with_dynamics(start_emulator, na
 
 @pytest.mark.parametrize("selection, message", [
     ({"sauna": True}, "unknown capability"),
-    ({"heating_circuit_3": True}, "has no registers"),
+    ({"heating_circuit_4": True}, "has no registers"),  # was heating_circuit_3 before issue-31
     ({"ksm": False}, "built into"),
     ({"smart_grid": False}, "cannot be switched off"),
     ({"internal_heater": False}, "built into"),

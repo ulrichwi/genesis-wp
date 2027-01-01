@@ -1,0 +1,10 @@
+{
+ "captured": "2027-01-01T16:50:59+01:00",
+ "method": "owner-run read-only probe on firmware 6.1.5 (FC1-4 only, single-address reads), cooling off; heating circuit 3 registers for issue-31, not the same instant as the profile's main capture",
+ "values": {
+  "coils": {"16": 0, "43": 1},
+  "discrete_inputs": {"37": 0, "61": 0},
+  "input_registers": {"99": 2104, "148": 0},
+  "holding_registers": {"199": 1000, "200": 6000, "201": 10000, "202": 10800, "203": 11300, "204": 11900, "205": 12200, "206": 13000, "207": 13800, "305": 1, "306": 1800}
+ }
+}
